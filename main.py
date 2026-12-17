@@ -150,6 +150,8 @@ def format_news(heading, news):
 def send_email(subject, body):
     sender = os.getenv("EMAIL_ADDRESS")
     password = os.getenv("EMAIL_APP_PASSWORD")
+    if password:
+        password = "".join(password.split())
     receiver = os.getenv("RECIPIENT_EMAIL") or sender
 
     if not sender or not password:
