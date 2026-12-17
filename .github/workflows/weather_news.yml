@@ -1,6 +1,10 @@
 name: Daily Weather and News
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weather_news.yml'
   schedule:
     # Every day at 3:55 PM India time
     - cron: "55 15 * * *"
