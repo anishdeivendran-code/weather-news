@@ -155,8 +155,7 @@ def send_email(subject, body):
     receiver = os.getenv("RECIPIENT_EMAIL") or sender
 
     if not sender or not password:
-        print("\nEmail details not set, so email skipped.")
-        return
+        raise RuntimeError("Email not sent: configure EMAIL_ADDRESS and EMAIL_APP_PASSWORD in GitHub Actions secrets.")
 
     message = EmailMessage()
     message["Subject"] = subject
